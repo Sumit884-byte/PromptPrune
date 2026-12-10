@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+httpx
+chromadb
+mcp
+pytest
+playwright
+numpy

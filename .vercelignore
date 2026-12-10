@@ -1,0 +1,14 @@
+# Upload only what the serverless function needs.
+/*
+!/api
+!/promptprune
+!/dashboard
+!/results
+!/requirements.txt
+!/vercel.json
+/results/*.jsonl
+/results/*.png
+/results/*.txt
+/results/*.log
+/results/v1_selfgrade
+**/__pycache__

@@ -1,0 +1,293 @@
+{
+  "workload": {
+    "requests": 300,
+    "unique": 200,
+    "verbatim_repeats": 60,
+    "paraphrases": 40,
+    "repeat_share": 0.3333333333333333,
+    "deferrable": 52,
+    "categories": {
+      "math": 61,
+      "fact": 77,
+      "code": 34,
+      "json": 55,
+      "text": 73
+    }
+  },
+  "models": {
+    "small": "llama3.2:1b",
+    "large": "qwen3:8b",
+    "embed": "nomic-embed-text"
+  },
+  "measured": {
+    "large_calls_A": 300,
+    "large_calls_B": 5,
+    "large_calls_avoided_pct": 0.9833333333333333,
+    "routes_B": {
+      "small": 195,
+      "escalated": 5,
+      "cache": 100
+    },
+    "calls_avoided_cache": 100,
+    "cache_hit_rate": 0.3333333333333333,
+    "cache_hits_by_kind": {
+      "paraphrase": 40,
+      "repeat": 60
+    },
+    "cache_false_hits": 0,
+    "cache_inherited_errors": 3,
+    "escalations": 5,
+    "escalation_rate": 0.025,
+    "tokens_A": 24582,
+    "tokens_small_served_B": 20978,
+    "tokens_large_B": 397,
+    "tokens_downshifted_share": 0.8533886583679114,
+    "large_tokens_avoided_pct": 0.9838499715238792,
+    "compute_s_A": 266.952612994,
+    "compute_s_B": 98.224871996,
+    "compute_saved_pct": 0.6320512809582137,
+    "wall_s_A": 279.16635274887085,
+    "wall_s_B": 109.28000402450562
+  },
+  "quality": {
+    "A": {
+      "fact": {
+        "correct": 77,
+        "n": 77,
+        "rate": 1.0
+      },
+      "math": {
+        "correct": 51,
+        "n": 61,
+        "rate": 0.8360655737704918
+      },
+      "json": {
+        "correct": 55,
+        "n": 55,
+        "rate": 1.0
+      },
+      "code": {
+        "correct": 32,
+        "n": 34,
+        "rate": 0.9411764705882353
+      },
+      "all": {
+        "correct": 215,
+        "n": 227,
+        "rate": 0.947136563876652
+      },
+      "text_judge": {
+        "mean": 5.0,
+        "n": 73,
+        "share_ge4": 1.0
+      }
+    },
+    "B": {
+      "fact": {
+        "correct": 77,
+        "n": 77,
+        "rate": 1.0
+      },
+      "math": {
+        "correct": 56,
+        "n": 61,
+        "rate": 0.9180327868852459
+      },
+      "json": {
+        "correct": 53,
+        "n": 55,
+        "rate": 0.9636363636363636
+      },
+      "code": {
+        "correct": 32,
+        "n": 34,
+        "rate": 0.9411764705882353
+      },
+      "all": {
+        "correct": 218,
+        "n": 227,
+        "rate": 0.960352422907489
+      },
+      "text_judge": {
+        "mean": 4.671232876712328,
+        "n": 73,
+        "share_ge4": 0.9315068493150684
+      }
+    }
+  },
+  "modelled": {
+    "intensity_ref": 145.0,
+    "wh_A": [
+      9.825269210224183,
+      35.65753950877193
+    ],
+    "wh_B": [
+      5.379803041150523,
+      7.406539368421052
+    ],
+    "wh_saved": [
+      4.4454661690736605,
+      28.251000140350882
+    ],
+    "wh_saved_pct": [
+      0.45245235259790184,
+      0.7922868635790474
+    ],
+    "wh_saved_by_route": {
+      "small": [
+        1.356583799665639,
+        16.639352701754383
+      ],
+      "escalated": [
+        -0.17077298245614037,
+        -0.22404150877192985
+      ],
+      "cache": [
+        3.2596553518641596,
+        11.835688947368423
+      ]
+    },
+    "gco2e_A": [
+      1.4246640354825064,
+      5.17034322877193
+    ],
+    "gco2e_B": [
+      0.742171599703668,
+      1.024205036
+    ],
+    "gco2e_saved": [
+      0.6824924357788384,
+      4.1461381927719305
+    ],
+    "gco2e_saved_by_deferral": [
+      0.03789984126315793,
+      0.04974317242105264
+    ],
+    "ml_A": [
+      10.644041644409533,
+      128.79808035863368
+    ],
+    "ml_B": [
+      5.828119961246401,
+      26.7530532362897
+    ],
+    "ml_saved": [
+      4.815921683163133,
+      102.04502712234398
+    ],
+    "note": "B includes embeddings, check calls and discarded small-model attempts"
+  },
+  "deferral": {
+    "jobs": 52,
+    "intensity_at_submit": 145.0,
+    "intensity_at_run": 118.0,
+    "carbon_source": "UK Carbon Intensity API 48h forecast (GB)",
+    "slots": [
+      "2026-12-10T23:30:00+00:00"
+    ]
+  },
+  "campus": {
+    "students": 2000,
+    "prompts_per_day": 20,
+    "days": 365,
+    "requests_per_year": 14600000,
+    "kwh_saved_per_year": [
+      216.3460202282515,
+      1374.8820068304096
+    ],
+    "kg_co2e_per_year": [
+      31.370172933096466,
+      199.3578909904094
+    ],
+    "litres_water_per_year": [
+      234.37485524727248,
+      4966.191319954075
+    ],
+    "assumption": "same workload mix and repeat share as this replay; grid at the reference intensity"
+  },
+  "factors": {
+    "energy_wh_per_ref": {
+      "small": [
+        0.109,
+        0.1431
+      ],
+      "large": [
+        0.24,
+        0.871
+      ]
+    },
+    "ref_tokens": 400,
+    "water_ml_per_wh": [
+      1.0833333333333335,
+      3.61208547008547
+    ],
+    "sources": {
+      "energy_small": "Jegham et al., How Hungry is AI?, arXiv:2505.09598, Table 4: LLaMA-3.2 1B 0.109 / 0.552 Wh, 3B 0.143 / 0.707 Wh (short 100 in/300 out; long 10k in/1.5k out)",
+      "energy_large": "Low: Google, arXiv:2508.15734, median Gemini prompt 0.24 Wh (GPT-4.1 in/out shape). High: Jegham et al., Table 4, GPT-4.1 0.871 / 4.833 Wh",
+      "water": "Google, arXiv:2508.15734 (0.26 mL/0.24 Wh); Li et al., Making AI Less Thirsty, arXiv:2304.03271, Table 1 (US avg WUE 0.55, EWIF 3.142 L/kWh, PUE 1.17)",
+      "carbon": "Live grid intensity: UK Carbon Intensity API (api.carbonintensity.org.uk) or Electricity Maps"
+    },
+    "formulas": {
+      "energy": "Wh = a[class] x tokens_in + b[class] x tokens_out  (a, b fitted from short and long prompts in Jegham Table 4)",
+      "energy_saved": "Wh saved = sum Wh(baseline: every call to the large model) - sum Wh(PromptPrune route, incl. embeddings and checks)",
+      "carbon": "gCO2e = Wh x grid gCO2/kWh / 1000",
+      "deferral": "gCO2e saved by deferral = Wh(job) x (intensity now - intensity at run slot) / 1000",
+      "water": "mL = Wh x water factor (mL/Wh)"
+    }
+  },
+  "examples": {
+    "cache_paraphrase": {
+      "prompt": "List three brief tips for staying focused while working.",
+      "cached_from": "Give three short tips for staying focused while working.",
+      "similarity": 0.9592728018760681
+    },
+    "escalated": [
+      {
+        "prompt": "Who wrote 'War and Peace'? Answer in one short sentence.",
+        "reason": "samples disagree"
+      },
+      {
+        "prompt": "There are 282 apples shared equally among 11 children, with 7 left over. How many apples does each child get? Show brief working, then give ",
+        "reason": "samples disagree"
+      },
+      {
+        "prompt": "There are 235 apples shared equally among 6 children, with 7 left over. How many apples does each child get? Show brief working, then give t",
+        "reason": "samples disagree"
+      },
+      {
+        "prompt": "How many planets are in the Solar System? Answer in one short sentence.",
+        "reason": "samples disagree"
+      },
+      {
+        "prompt": "Who wrote 'Don Quixote'? Answer in one short sentence.",
+        "reason": "samples disagree"
+      }
+    ],
+    "small_ok": [
+      {
+        "prompt": "A train travels at 9 km per hour for 7 hours. How many kilometres does it travel? Show brief working, then give the final answer as 'Answer:",
+        "reason": "samples agree"
+      },
+      {
+        "prompt": "What is the chemical formula of water? Answer in one short sentence.",
+        "reason": "samples agree"
+      },
+      {
+        "prompt": "Write a Python function `fib(n)` that returns the n-th Fibonacci number with fib(0) == 0 and fib(1) == 1. Reply with only the code in a ```p",
+        "reason": "tests passed"
+      },
+      {
+        "prompt": "Who wrote 'Frankenstein'? Answer in one short sentence.",
+        "reason": "samples agree"
+      },
+      {
+        "prompt": "Extract the person's full name, age and city from this text as JSON with keys name, age, city. Text: \"Our new member, Elena Petrova (28), re",
+        "reason": "valid JSON"
+      },
+      {
+        "prompt": "Extract the person's full name, age and city from this text as JSON with keys name, age, city. Text: \"Amara Rossi is 43 years old and lives ",
+        "reason": "valid JSON"
+      }
+    ]
+  }
+}

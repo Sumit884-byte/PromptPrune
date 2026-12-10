@@ -1,0 +1,4 @@
+# Runtime dependencies (what Vercel installs). Dev and benchmark extras: requirements-dev.txt
+fastapi
+httpx
+numpy

@@ -1,0 +1,10 @@
+.venv/
+data/
+__pycache__/
+results/server.log
+.vercel
+.env
+.env*.local
+.env*
+.pytest_cache/
+*.pyc

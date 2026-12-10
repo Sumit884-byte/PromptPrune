@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptPrune · impact dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="/">
+      <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+      PromptPrune
+    </a>
+    <nav class="nav">
+      <a class="active" href="#overview">Overview</a>
+      <a href="#playground">Playground</a>
+      <a href="#ledger">Ledger</a>
+    </nav>
+    <div class="header-right">
+      <span class="badge outline" id="gridNow"><span class="dot"></span>grid —</span>
+      <code class="kbd" id="endpoint">OPENAI_BASE_URL=<b id="base"></b></code>
+      <button class="btn outline sm" id="openDrawer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Formulas</button>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="overview">
+  <div class="page-head">
+    <div>
+      <h1>Overview</h1>
+      <p class="muted" id="wl">Benchmark replay: A · direct to the large model vs B · through PromptPrune.</p>
+    </div>
+    <div class="seg"><span class="seg-item">A · large model only</span><span class="seg-item on">B · PromptPrune</span></div>
+  </div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid-2" id="playground">
+    <div class="card">
+      <div class="card-header">
+        <div><h3 class="card-title">Playground</h3><p class="card-desc">Send a real request through the gateway and see the route it takes.</p></div>
+        <span class="badge secondary">POST /v1/chat/completions</span>
+      </div>
+      <div class="card-content">
+        <input id="gwKey" class="textarea key" type="password" placeholder="PromptPrune access key" autocomplete="off" hidden>
+        <textarea id="prompt" class="textarea" rows="3" placeholder="Ask anything…"></textarea>
+        <div class="pg-row">
+          <div class="field"><span class="label">Model</span><span class="select"><span id="modelName">qwen3:8b</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span></div>
+          <label class="switch-row"><button class="switch" id="deferSwitch" role="switch" aria-checked="false"><span></span></button><span class="label">Deferrable</span></label>
+          <button class="btn" id="send"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Send</button>
+        </div>
+        <div id="result" class="result empty">Response, route and footprint appear here.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div><h3 class="card-title">Where requests went</h3><p class="card-desc">Run B, 300 requests</p></div><span class="badge outline">measured</span></div>
+      <div class="card-content"><div id="routes"></div><div id="routeLegend" class="legend"></div></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-header"><div><h3 class="card-title">Modelled footprint</h3><p class="card-desc">A vs B, low–high range. B pays for its own embeddings and checks.</p></div><span class="badge amber">modelled</span></div>
+      <div class="card-content"><div id="impactBars"></div><p class="foot" id="impactFoot"></p></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div><h3 class="card-title">Quality guard</h3><p class="card-desc" id="qualityDesc">Accuracy against ground truth</p></div><span class="badge outline">measured</span></div>
+      <div class="card-content"><div id="quality"></div></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-header"><div><h3 class="card-title">Carbon-aware deferral</h3><p class="card-desc" id="fcDesc">Grid carbon intensity, next 48 h</p></div><span class="badge blue">live forecast</span></div>
+      <div class="card-content"><div id="forecast"></div><p class="foot" id="deferFoot"></p></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div><h3 class="card-title">Scaled to one campus</h3><p class="card-desc" id="campusDesc"></p></div><span class="badge amber">estimate</span></div>
+      <div class="card-content" id="campus"></div>
+    </div>
+  </section>
+
+  <section class="card" id="ledger">
+    <div class="card-header"><div><h3 class="card-title">Impact ledger</h3><p class="card-desc">Every request writes one row.</p></div><div id="liveStats" class="live-stats"></div></div>
+    <div class="card-content table-wrap">
+      <table class="table"><thead><tr><th>#</th><th>Run</th><th>Route</th><th>Served by</th><th class="r">Tokens</th><th>Check</th><th class="r">Wh (lo–hi)</th><th class="r">gCO2/kWh</th></tr></thead><tbody id="ledgerRows"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay"></div>
+<aside class="sheet" id="drawer" aria-hidden="true">
+  <div class="sheet-head">
+    <div><h3 class="card-title lg">Formulas, factors and sources</h3>
+    <p class="card-desc">Measured directly: calls avoided, tokens served by the small model, escalation rate, deferred jobs, compute seconds. Modelled: energy, carbon and water, always as a range.</p></div>
+    <button class="btn ghost icon" id="closeDrawer" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div id="formulas"></div>
+</aside>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

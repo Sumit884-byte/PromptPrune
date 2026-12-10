@@ -1,0 +1,62 @@
+{
+ "large_calls_avoided_pct": 0.9833333333333333,
+ "cache_hit_rate": 0.3333333333333333,
+ "escalation_rate": 0.025,
+ "downshift": 0.8533886583679114,
+ "compute_saved_pct": 0.6320512809582137,
+ "accA": {
+  "correct": 215,
+  "n": 227,
+  "rate": 0.947136563876652
+ },
+ "accB": {
+  "correct": 218,
+  "n": 227,
+  "rate": 0.960352422907489
+ },
+ "judgeA": {
+  "mean": 5.0,
+  "n": 73,
+  "share_ge4": 1.0
+ },
+ "judgeB": {
+  "mean": 4.671232876712328,
+  "n": 73,
+  "share_ge4": 0.9315068493150684
+ },
+ "wh_saved": [
+  4.4454661690736605,
+  28.251000140350882
+ ],
+ "wh_saved_pct": [
+  0.45245235259790184,
+  0.7922868635790474
+ ],
+ "false_hits": 0,
+ "routes": {
+  "small": 195,
+  "escalated": 5,
+  "cache": 100
+ },
+ "per_cat_A": {
+  "fact": 1.0,
+  "math": 0.8360655737704918,
+  "json": 1.0,
+  "code": 0.9411764705882353
+ },
+ "per_cat_B": {
+  "fact": 1.0,
+  "math": 0.9180327868852459,
+  "json": 0.9636363636363636,
+  "code": 0.9411764705882353
+ },
+ "deferral": {
+  "jobs": 52,
+  "intensity_at_submit": 145.0,
+  "intensity_at_run": 118.0,
+  "carbon_source": "UK Carbon Intensity API 48h forecast (GB)",
+  "slots": [
+   "2026-12-10T23:30:00+00:00"
+  ]
+ }
+}
